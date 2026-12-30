@@ -126,6 +126,7 @@ def list_documents():
 
 @router.delete("/documents/{filename}")
 def delete_document(filename: str):
+    filename = os.path.basename(filename.replace("\\", "/"))
     file_path = os.path.join(UPLOAD_DIR, filename)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="Document not found")
@@ -151,6 +152,7 @@ def delete_document(filename: str):
 
 @router.get("/documents/{filename}/chunks", response_model=List[ChunkInfo])
 def get_document_chunks(filename: str):
+    filename = os.path.basename(filename.replace("\\", "/"))
     file_path = os.path.join(UPLOAD_DIR, filename)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="Document not found")
