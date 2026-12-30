@@ -1,0 +1,9 @@
+api_title: Grut RAG API
+pipeline:
+  chunk_overlap: 50
+  chunk_size: 512
+  chunker_strategy: fixed
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  llm_model: gemini-3.5-flash-lite
+  top_k: 5
+  use_reranker: false
