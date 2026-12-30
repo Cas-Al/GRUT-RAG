@@ -8,7 +8,7 @@
 <p>
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 18+" />
-  
+  <a href="https://github.com/Cas-Al/GRUT-RAG/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
 <p>A modular, transparent Retrieval-Augmented Generation (RAG) pipeline and interactive dashboard.</p>
