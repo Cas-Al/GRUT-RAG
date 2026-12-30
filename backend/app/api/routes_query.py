@@ -123,6 +123,11 @@ def ask_question(req: QueryRequest):
 
 @router.websocket("/stream")
 async def stream_query(websocket: WebSocket):
+    # HTTP middleware and CORS do not apply to WebSockets, so check the origin here
+    origin = websocket.headers.get("origin")
+    if origin and origin not in ("http://localhost:5173", "http://127.0.0.1:5173"):
+        await websocket.close(code=1008)
+        return
     await websocket.accept()
     try:
         # Receive search request payload

@@ -1,14 +1,33 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.api import routes_ingest
 
 app = FastAPI(title=settings.api_title)
 
+# Only the local frontend may call this API from a browser
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8000",  # Swagger docs
+    "http://127.0.0.1:8000",
+]
+
+
+@app.middleware("http")
+async def block_foreign_origins(request: Request, call_next):
+    # CORS only hides responses; this also stops cross-site requests from running
+    origin = request.headers.get("origin")
+    if origin and origin not in ALLOWED_ORIGINS:
+        return JSONResponse(status_code=403, content={"detail": "Origin not allowed"})
+    return await call_next(request)
+
+
 # Configure CORS so frontend (typically running on port 5173) can access the backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

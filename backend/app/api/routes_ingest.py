@@ -40,7 +40,8 @@ class ChunkInfo(BaseModel):
 
 @router.post("/upload", response_model=DocumentInfo)
 async def upload_document(file: UploadFile = File(...)):
-    filename = file.filename
+    # Keep only the base name so uploads cannot escape UPLOAD_DIR
+    filename = os.path.basename((file.filename or "").replace("\\", "/"))
     if not filename:
         raise HTTPException(status_code=400, detail="Filename missing")
         
